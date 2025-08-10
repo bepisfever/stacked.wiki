@@ -10,6 +10,8 @@
 - Commonly used arguments:
   + `ability_table` (table): Refer to the extra effect's ability table.
   + `ability_index` (num): Refer to the position of the extra effect within the Joker's extra effect table.
+- `in_pool(card) -> bool`
+  + Used to determine should the extra effect be able to spawn.
 - `loc_vars(info_queue, card, ability_table)`
   + *(info_queue doesn't work for now.)*
 - `calculate(card, context, ability_table, ability_index)`
@@ -17,13 +19,13 @@
 - `randomize_values(card, ability_table, ability_index)`
   + Used to randomize the extra effect's ability table whenever it's created.
 - `update_values(card, ability_table, ability_index)` 
-  + Used to update the extra efect's ability table. Important for effects that scale on potency.
+  + Used to update the extra effect's ability table. Important for effects that scale on potency.
 - `on_apply(card, ability_table, ability_index)`
   + Used for functions relating to when the effect is applied on the Joker. Only run when the Joker is in `G.jokers.cards`.
 - `on_remove(card, ability_table, card_destroyed, ability_index)`
   + Used for when the effect is removed from the Joker. Also run when the Joker is removed from `G.jokers.cards`.
   + `card_destroyed` is `true` when `on_remove` is run due to the Joker being destroyed.
-- `prevent_destruction(card, ability_table, ability_index`
+- `prevent_destruction(card, ability_table, ability_index)`
   + Used to prevent the Joker from being destroyed.
   + Example:
 ```lua
