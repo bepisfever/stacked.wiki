@@ -42,3 +42,13 @@ prevent_destruction = function(card, ability_table, ability_index)
         end
     end,
 ```
+- `modify_scale(card, ability_table, ability_index)`
+  + Used to change the Joker's scaling.
+  + Example:
+```lua
+modify_scale = function(card, ability_table)
+    return{
+        scale = ability_table.buff
+    }
+end,
+```
