@@ -70,10 +70,10 @@ modify_scale = function(card, ability_table, ability_index)
 end,
 ```
 - `on_destroy(card, ability_table, ability_index)`
-   + Run when the Joker is destroyed.
+  + Run when the Joker is destroyed.
 - `probability_vars(card, ability_table, probvars, ability_index)`
-   + Used to change the Joker's nominator/denominator.
-   + Example:
+  + Used to change the Joker's nominator/denominator.
+  + Example:
 ```lua
 probability_vars = function(card, ability_table, probvars, ability_index)
     probvars = probvars or {}
@@ -81,5 +81,23 @@ probability_vars = function(card, ability_table, probvars, ability_index)
     probvars[1] = probvars[1] + ability_table.buff
 
     return probvars
+end,
+```
+- `modify_calculate(card, context, other_card, ability_table, ret, ability_index)`
+  + Used to change any Joker's calculate returns.
+  + Example:
+```lua
+modify_calculate = function(card, context, other_card, ability_table, ret, ability_index)
+   ret.message = ":3"
+end,
+```
+- `check_showman(card, ability_table, card_key, abiltiy_index)`
+  + Used to enable a card to appear multiple times.
+  + Example:
+```lua
+check_showman = function(card, ability_table, card_key, abiltiy_index)
+    if card_key == card.config.center.key then
+        return true
+    end
 end,
 ```
