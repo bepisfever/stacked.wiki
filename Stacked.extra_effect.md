@@ -117,3 +117,53 @@ probability_reroll = function(card, obj, res, ability_table, ability_index, nume
     end
 end,
 ```
+
+## New contexts
+This context is used for changing the Joker's Chips/Mult return.
+```lua
+calculate = function(card, context, ability_table, ability_index)
+    if context.joker_buff then
+        return{
+            buff = 1.5
+        }
+    end
+end,
+```
+These contexts are used for changing the Joker's Chips/XChips/Mult/XMult return.
+
+```lua
+calculate = function(card, context, ability_table, ability_index)
+    if context.chips_buff then
+        return{
+            buff = 1.5
+        }
+    end
+end,
+```
+```lua
+calculate = function(card, context, ability_table, ability_index)
+    if context.xchips_buff then
+        return{
+            buff = 1.5
+        }
+    end
+end,
+```
+```lua
+calculate = function(card, context, ability_table, ability_index)
+    if context.mult_buff then
+        return{
+            buff = 1.5
+        }
+    end
+end,
+```
+```lua
+calculate = function(card, context, ability_table, ability_index)
+    if context.xmult_buff then
+        return{
+            buff = 1.5
+        }
+    end
+end,
+```
