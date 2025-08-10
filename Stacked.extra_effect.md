@@ -5,3 +5,8 @@
 - Optional parameters:
   + `ability` (table): Used to add this table to the Joker's extra effect when created. This can be accessed by `card.ability.hsr_extra_effects[i].ability`.
   + `no_potency` (bool): If the effect doesn't use potency, this should be set to `true`. Else, it can be ignored.
+
+## API Methods
+- `calculate(card, context, ability_table, ability_index)`: Used similarly like SMODS.Joker's calculate.
+  + `ability_table` (table): Refer to the extra effect's ability table.
+  + `ability_index` (num): Refer to the position of the extra effect within the Joker's extra effect table.
