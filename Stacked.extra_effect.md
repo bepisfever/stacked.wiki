@@ -72,7 +72,7 @@ end,
 - `on_destroy(card, ability_table, ability_index)`
   + Run when the Joker is destroyed.
 - `probability_vars(card, ability_table, probvars, ability_index)`
-  + Used to change the Joker's nominator/denominator.
+  + Used to change the Joker's numerator/denominator.
   + Example:
 ```lua
 probability_vars = function(card, ability_table, probvars, ability_index)
