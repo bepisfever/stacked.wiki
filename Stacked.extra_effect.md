@@ -32,15 +32,15 @@
 prevent_destruction = function(card, ability_table, ability_index)
     if ability_table.remaining > 0 then
         ability_table.remaining = ability_table.remaining - 1
-            if ability_table.remaining <= 0 then
-                table.remove(card.ability.hsr_extra_effects, ability_index)
-            end
-            SMODS.calculate_effect({message = "Blocked!"}, card)
-            return{
-                block = true --Returning block will prevent the Joker from being destroyed.
-            }
+        if ability_table.remaining <= 0 then
+            table.remove(card.ability.hsr_extra_effects, ability_index)
         end
-    end,
+        SMODS.calculate_effect({message = "Blocked!"}, card)
+        return{
+            block = true --Returning block will prevent the Joker from being destroyed.
+        }
+    end
+end,
 ```
 - `modify_scale(card, ability_table, ability_index)`
   + Used to change the Joker's scaling.
