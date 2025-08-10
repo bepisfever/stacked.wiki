@@ -6,6 +6,10 @@
   + `ability` (table): Used to add this table to the Joker's extra effect when created. This can be accessed by `card.ability.hsr_extra_effects[i].ability`.
   + `no_potency` (bool): If the effect doesn't use potency, this should be set to `true`. Else, it can be ignored.
 
+## Notes
+- The localization of extra effects is stored in `G.localization.ExtraEffects`.
+- The localization of extra effect types is stored in `G.localization.ExtraEffectTypes`.
+
 ## API Methods
 - Commonly used arguments:
   + `ability_table` (table): Refer to the extra effect's ability table.
