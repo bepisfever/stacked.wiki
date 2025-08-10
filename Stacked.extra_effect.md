@@ -101,3 +101,19 @@ check_showman = function(card, ability_table, card_key, abiltiy_index)
     end
 end,
 ```
+- `probability_reroll(card, obj, res, ability_table, ability_index, numerator, denominator)`
+  + Used to change the result of a probability through rerolling/setting it.
+  + `obj`: The object that's running the probability check.
+  + Example:
+```lua
+probability_reroll = function(card, obj, res, ability_table, ability_index, numerator, denominator)
+    if card == obj and not res then
+        return{
+            to_true = math.ceil(ability_table.buff),
+            func = function()
+                SMODS.calculate_effect({message = "Rerolled!", colour = G.C.GREEN}, card)
+            end,
+        }
+    end
+end,
+```
