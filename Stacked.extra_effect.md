@@ -7,6 +7,8 @@
   + `no_potency` (bool): If the effect doesn't use potency, this should be set to `true`. Else, it can be ignored.
 
 ## API Methods
-- `calculate(card, context, ability_table, ability_index)`: Used similarly like SMODS.Joker's calculate.
+- Commonly used arguments:
   + `ability_table` (table): Refer to the extra effect's ability table.
   + `ability_index` (num): Refer to the position of the extra effect within the Joker's extra effect table.
+- `loc_vars(info_queue, card, ability_table)` *(info_queue doesn't work for now.)*
+- `calculate(card, context, ability_table, ability_index)`: Used similarly like SMODS.Joker's calculate.
