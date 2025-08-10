@@ -12,11 +12,31 @@
   + `ability_index` (num): Refer to the position of the extra effect within the Joker's extra effect table.
 - `loc_vars(info_queue, card, ability_table)`
   + *(info_queue doesn't work for now.)*
-- `calculate(card, context, ability_table, ability_index)`:
+- `calculate(card, context, ability_table, ability_index)`
   + Used similarly like SMODS.Joker's calculate.
 - `randomize_values(card, ability_table, ability_index)`
   + Used to randomize the extra effect's ability table whenever it's created.
-- `update_values(card, ability_table, ability_index)`: 
+- `update_values(card, ability_table, ability_index)` 
   + Used to update the extra efect's ability table. Important for effects that scale on potency.
-- `on_apply(card, ability_table, ability_index)`:
-  + Used for functions relating to when the effect is applied on the Joker. Only run when the Joker is in `G.jokers.cards`
+- `on_apply(card, ability_table, ability_index)`
+  + Used for functions relating to when the effect is applied on the Joker. Only run when the Joker is in `G.jokers.cards`.
+- `on_remove(card, ability_table, card_destroyed, ability_index)`
+  + Used for when the effect is removed from the Joker. Also run when the Joker is removed from `G.jokers.cards`.
+  + `card_destroyed` is `true` when `on_remove` is run due to the Joker being destroyed.
+- `prevent_destruction(card, ability_table, ability_index`
+  + Used to prevent the Joker from being destroyed.
+  + Example:
+```lua
+prevent_destruction = function(card, ability_table, ability_index)
+    if ability_table.remaining > 0 then
+        ability_table.remaining = ability_table.remaining - 1
+            if ability_table.remaining <= 0 then
+                table.remove(card.ability.hsr_extra_effects, ability_index)
+            end
+            SMODS.calculate_effect({message = "Blocked!"}, card)
+            return{
+                block = true --Returning block will prevent the Joker from being destroyed.
+            }
+        end
+    end,
+```
