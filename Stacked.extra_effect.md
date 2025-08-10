@@ -42,13 +42,44 @@ prevent_destruction = function(card, ability_table, ability_index)
     end
 end,
 ```
+- `prevent_other_destruction(card, ability_table, other_card, ability_index)`
+  + Used to prevent other cards from being destroyed.
+  + Example:
+```lua
+prevent_other_destruction = function(card, ability_table, other_card, ability_index)
+    if ability_table.remaining > 0 and other_card.playing_card then
+        ability_table.remaining = ability_table.remaining - 1
+        if ability_table.remaining <= 0 then
+            table.remove(card.ability.hsr_extra_effects, ability_index)
+        end
+        SMODS.calculate_effect({message = "Blocked!"}, other_card)
+        return{
+            block = true
+        }
+    end
+end,
+```
 - `modify_scale(card, ability_table, ability_index)`
   + Used to change the Joker's scaling.
   + Example:
 ```lua
-modify_scale = function(card, ability_table)
+modify_scale = function(card, ability_table, ability_index)
     return{
         scale = ability_table.buff
     }
+end,
+```
+- `on_destroy(card, ability_table, ability_index)`
+   + Run when the Joker is destroyed.
+- `probability_vars(card, ability_table, probvars, ability_index)`
+   + Used to change the Joker's nominator/denominator.
+   + Example:
+```lua
+probability_vars = function(card, ability_table, probvars, ability_index)
+    probvars = probvars or {}
+    probvars[1] = probvars[1] or 0
+    probvars[1] = probvars[1] + ability_table.buff
+
+    return probvars
 end,
 ```
