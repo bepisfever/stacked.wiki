@@ -95,6 +95,8 @@ modify_calculate = function(card, context, other_card, ability_table, ret, abili
    ret.message = ":3"
 end,
 ```
+- `change_calc_type (card, context, other_card, ability_table, ret, ability_index)`
+  + Works pretty much identically the same as `modify_calculate` with the only difference being in the timing (runs first). 
 - `check_showman(card, ability_table, card_key, abiltiy_index)`
   + Used to enable a card to appear multiple times.
   + Example:
