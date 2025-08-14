@@ -5,6 +5,7 @@
 - Optional parameters:
   + `ability` (table): Used to add this table to the Joker's extra effect when created. This can be accessed by `card.ability.hsr_extra_effects[i].ability`.
   + `no_potency` (bool): If the effect doesn't use potency, this should be set to `true`. Else, it can be ignored.
+  + `prevent_sold` (bool): If set to `true`, disable the ability to sell the Joker.
 
 ## Notes
 - The localization of extra effects is stored in `G.localization.ExtraEffects`.
