@@ -28,4 +28,4 @@ print(Stacked.stylize_text(string, {s = 0.5}))
 ```
 
 - `Stacked.manual_parse(text, args)` -> table
- + Used to automate the process of parsing a table of strings.
+  + Used to automate the process of parsing a table of strings.
