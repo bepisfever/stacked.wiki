@@ -26,6 +26,13 @@ local string = "{C:attention}this is{C:green} something{C:blue} that i shouldve{
 print(Stacked.stylize_text(string, {s = 0.5}))
 -- -> {C:attention,s:0.5}this is{C:green,s:0.5} something{C:blue,s:0.5} that i shouldve{C:gold,s:0.5} probably{C:red,s:0.5} changed the size earlier
 ```
-
 - `Stacked.manual_parse(text, args)` -> table
   + Used to automate the process of parsing a table of strings.
+- `Card:apply_extra_effect(effect, bypass_cap)`
+  + Used to apply an extra effect on a Joker. If `bypass_cap` isn't set to `true`, it will not apply anything if the Joker reached its maximum effect cap.
+- `Stacked.poll_potency(args)` -> num
+  + Used to roll an effect's potency.
+- `Stacked.calc_min_max(ability_table, args)` -> num
+  + Used to calculate an effect's value with ability_table.perfect, ability_table.min_possible and ability_table.max_possible. If `ability_table` is `nil`, use `args` instead.
+- `Stacked.pool_effects(t, card, include_all, ignore_in_pool)` -> table
+  + Returns a table of effects with type `t`, respecting its `in_pool` function unless `ignore_in_pool` is set to `true`. If `t` is a table, the returned effects will have an effect included in `t`. If `include_all` is set to `true`, only return effects with all the given types in `t`.
