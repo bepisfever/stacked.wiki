@@ -25,3 +25,7 @@ card:set_ability(pseudorandom_element(Stacked.get_similar_pool(G.P_CENTER_POOLS.
 local string = "{C:attention}this is{C:green} something{C:blue} that i shouldve{C:gold} probably{C:red} changed the size earlier"
 print(Stacked.stylize_text(string, {s = 0.5}))
 -- -> {C:attention,s:0.5}this is{C:green,s:0.5} something{C:blue,s:0.5} that i shouldve{C:gold,s:0.5} probably{C:red,s:0.5} changed the size earlier
+```
+
+- `Stacked.manual_parse(text, args)` -> table
+ + Used to automate the process of parsing a table of strings.
