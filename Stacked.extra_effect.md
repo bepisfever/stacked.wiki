@@ -18,7 +18,7 @@
 - `in_pool(card) -> bool`
   + Used to determine should the extra effect be able to spawn.
 - `loc_vars(info_queue, card, ability_table)`
-  + *(info_queue doesn't work for now.)*
+  + Accepts `background_colour`, `main_name_colour` and `name_background_colour` as parameters alongside `vars`.
 - `calculate(card, context, ability_table, ability_index)`
   + Used similarly like SMODS.Joker's calculate.
 - `randomize_values(card, ability_table, ability_index)`
