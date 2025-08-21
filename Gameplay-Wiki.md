@@ -10,6 +10,7 @@ Jokers can naturally spawn with **effects**, which, in simple terms, act like a 
 ***
 
 As of `V1.0.6`, there are:
+- **52** effects in total.
 - **12** Attack-related effects.
 - **47** Passive-related effects.
 - **6** Timing-related effects.
