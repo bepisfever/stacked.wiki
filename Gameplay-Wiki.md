@@ -16,6 +16,6 @@ As of `V1.0.6`, there are:
 - **6** Timing-related effects.
 - **8** Cursed-related effects.
 
-Each specific effect is documented here.
+Each specific effect is [documented here](https://github.com/bepisfever/stacked/wiki/Effects-Documentation).
 
 *(Fun fact: The **Attack** effect idea came from Balatro: Star Rail, another mod I'm currently working on!)*
