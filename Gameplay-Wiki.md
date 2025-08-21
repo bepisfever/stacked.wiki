@@ -1,8 +1,14 @@
 # General information
 Jokers can naturally spawn with **effects**, which, in simple terms, act like a *smaller* version of Jokers. By default, Jokers have:
 - **2** Max Effects.
-- **1/5** to spawn with a random Effect. *(which can trigger multiple times, leading to naturally spawned Jokers with more than 1 effect.)*
+- **20%** to spawn with a random Effect. *(which can trigger multiple times, leading to naturally spawned Jokers with more than 1 effect.)*
 
 <img width="629" height="322" alt="image" src="https://github.com/user-attachments/assets/8e301447-d7ad-44ee-b411-88db8f398a16" />
 
 *(An example of a naturally spawned Joker with an effect.)*
+
+As of `V1.0.6`, there are:
+- **12** Attack-related effects.
+- **47** Passive-related effects.
+- **6** Timing-related effects.
+- **8** Cursed-related effects.
